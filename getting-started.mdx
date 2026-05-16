@@ -1,0 +1,95 @@
+---
+title: "Getting Started"
+sidebarTitle: "Quickstart"
+description: "Install OpenCode, authenticate a provider, and run your first AI-assisted coding session."
+---
+
+Get from zero to a working OpenCode session in under 5 minutes.
+
+## Prerequisites
+
+- **Node.js v18+** or **Homebrew** (for installation)
+- A terminal emulator (iTerm2, WezTerm, Alacritty, Ghostty, or Kitty recommended)
+- An API key from any [supported LLM provider](https://opencode.ai/docs/providers) (OpenAI, Anthropic, Google, etc.)
+
+## Installation and Setup
+
+<Steps>
+  <Step title="Install OpenCode">
+    Choose your preferred installation method:
+
+    <Tabs>
+      <Tab title="Install Script">
+        ```bash
+        curl -fsSL https://opencode.ai/install | bash
+        ```
+      </Tab>
+      <Tab title="npm">
+        ```bash
+        npm install -g opencode-ai
+        ```
+      </Tab>
+      <Tab title="Homebrew">
+        ```bash
+        brew install anomalyco/tap/opencode
+        ```
+      </Tab>
+      <Tab title="Docker">
+        ```bash
+        docker run -it --rm ghcr.io/anomalyco/opencode
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+
+  <Step title="Authenticate a provider">
+    Run the authentication command and follow the prompts to select a provider and enter your API key:
+
+    ```bash
+    opencode auth login
+    ```
+
+    <Tip>
+    Run `opencode auth list` to verify your provider is configured correctly.
+    </Tip>
+  </Step>
+
+  <Step title="Initialize your project">
+    Navigate to your project directory and initialize OpenCode. This creates an `AGENTS.md` file with project-specific context:
+
+    ```bash
+    cd your-project
+    opencode init
+    ```
+  </Step>
+
+  <Step title="Launch OpenCode">
+    Start the interactive terminal UI:
+
+    ```bash
+    opencode
+    ```
+
+    <Frame caption="You should see the OpenCode TUI interface">
+      <img src="/images/opencode-tui.png" alt="OpenCode TUI after launching successfully" />
+    </Frame>
+  </Step>
+
+  <Step title="Run your first prompt">
+    Type a question in the input area and press Enter:
+
+    ```
+    Explain the structure of this project
+    ```
+
+    OpenCode reads your project files, analyzes the structure, and responds with a breakdown of your codebase.
+  </Step>
+</Steps>
+
+<Warning>
+For the best experience on Windows, use WSL. Native Windows support has limitations with terminal rendering and file watching.
+</Warning>
+
+## Next steps
+
+Ready to build something? Follow the [tutorial](/tutorial) to use OpenCode as a pair programmer on a real project.

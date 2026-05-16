@@ -1,0 +1,136 @@
+---
+title: "Build a REST API with OpenCode as Your Pair Programmer"
+sidebarTitle: "Tutorial"
+description: "Learn how to work with OpenCode by building an Express REST API — from scaffolding to iteration."
+---
+
+Build a simple Express REST API with three endpoints while learning how to prompt OpenCode effectively, review its changes, and iterate on code through conversation.
+
+## What you'll build
+
+A TypeScript Express API with three endpoints: `GET /users`, `GET /users/:id`, and `POST /users`. Along the way, you'll learn:
+
+- How to write effective prompts for code generation
+- How to review and accept changes in the TUI
+- How to iterate with follow-up prompts that build on context
+
+## Prerequisites
+
+- Node.js v18+ installed
+- OpenCode installed and authenticated ([Getting Started](/getting-started))
+- An empty project folder
+
+## Build the API
+
+<Steps>
+  <Step title="Create the project">
+    Set up an empty project directory:
+
+    ```bash
+    mkdir opencode-api-demo && cd opencode-api-demo
+    npm init -y
+    opencode init
+    ```
+
+    Launch OpenCode:
+
+    ```bash
+    opencode
+    ```
+  </Step>
+
+  <Step title="Scaffold the API">
+    In the OpenCode TUI, enter this prompt:
+
+    ```
+    Set up an Express project with TypeScript. Include tsconfig.json, 
+    a src/index.ts entry point, and install scripts in package.json.
+    ```
+
+    OpenCode generates the project structure, installs dependencies, and configures TypeScript. Review the file list in the TUI to confirm it created `package.json`, `tsconfig.json`, and `src/index.ts`.
+  </Step>
+
+  <Step title="Generate the endpoints">
+    Now ask OpenCode to build the actual API:
+
+    ```
+    Create a REST API with three endpoints: GET /users, GET /users/:id, 
+    POST /users. Use Express with TypeScript. Store users in memory 
+    with an array. Include proper status codes and error handling for 
+    missing users.
+    ```
+
+    OpenCode writes the route handlers, types, and in-memory data store.
+  </Step>
+
+  <Step title="Review the changes">
+    The TUI displays a diff of all files created or modified. Look for:
+
+    - New files listed in the change summary
+    - The route definitions in `src/index.ts`
+    - Type definitions for the User model
+    - Proper HTTP status codes (200, 201, 404)
+
+    <Note>
+    The TUI will show you a diff of all files OpenCode created or modified. Use arrow keys to scroll through changes before accepting them.
+    </Note>
+  </Step>
+
+  <Step title="Test the API">
+    Start the server:
+
+    ```bash
+    npx ts-node src/index.ts
+    ```
+
+    In a separate terminal, test each endpoint:
+
+    ```bash
+    # Create a user
+    curl -X POST http://localhost:3000/users \
+      -H "Content-Type: application/json" \
+      -d '{"name": "Alice", "email": "alice@example.com"}'
+
+    # List all users
+    curl http://localhost:3000/users
+
+    # Get a specific user
+    curl http://localhost:3000/users/1
+    ```
+  </Step>
+
+  <Step title="Iterate — add input validation">
+    Back in the OpenCode TUI, ask for improvements:
+
+    ```
+    Add input validation to the POST /users endpoint. Require name 
+    and email fields, validate email format, and return 400 with 
+    descriptive error messages for invalid input.
+    ```
+
+    Review the diff — you'll see validation logic added to the POST handler without touching the working GET endpoints.
+  </Step>
+
+  <Step title="Add error handling">
+    Continue building on the session context:
+
+    ```
+    Add a global error handler middleware and wrap the route handlers 
+    in try-catch blocks. Log errors to the console with timestamps.
+    ```
+
+    Because OpenCode keeps session context, it knows the exact file structure and modifies the right locations without you specifying file paths.
+  </Step>
+</Steps>
+
+<Note>
+OpenCode keeps session context. Each follow-up prompt builds on the previous conversation, so you don't need to repeat yourself.
+</Note>
+
+## What you learned
+
+- **Prompting strategy**: Be specific about requirements (endpoints, status codes, data storage) but let OpenCode make implementation decisions
+- **Reviewing diffs**: Always check the TUI diff before moving on — catch issues early
+- **Iterating with context**: Follow-up prompts don't need to re-explain the project; OpenCode remembers the full conversation
+
+Ready to automate? Learn how to [run OpenCode non-interactively](/how-to-cli-automation) in scripts and pipelines.

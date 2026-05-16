@@ -1,0 +1,199 @@
+---
+title: "CLI Reference"
+sidebarTitle: "CLI Reference"
+description: "Complete reference for all OpenCode commands, flags, and environment variables."
+---
+
+Reference documentation for every OpenCode CLI command.
+
+## `opencode`
+
+Start the interactive terminal UI.
+
+```bash
+opencode [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--model` | `-m` | Set the default model for the session |
+| `--provider` | `-p` | Set the default provider |
+| `--dir` | `-d` | Set the working directory |
+| `--config` | `-c` | Path to config file |
+| `--verbose` | `-v` | Enable verbose logging |
+
+**Example:**
+
+```bash
+opencode --model anthropic/claude-sonnet-4-20250514 --dir ./my-project
+```
+
+## `opencode run`
+
+Execute a prompt non-interactively and print the response to stdout.
+
+```bash
+opencode run [flags] "prompt"
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--model` | `-m` | Model to use for this prompt |
+| `--format` | `-f` | Output format: `text` (default) or `json` |
+| `--continue` | | Continue the most recent session |
+| `--session` | `-s` | Continue a specific session by ID |
+| `--attach` | `-a` | Attach to a running `opencode serve` instance |
+| `--max-tokens` | | Maximum tokens in the response |
+| `--temperature` | `-t` | Sampling temperature (0.0–2.0) |
+
+**Example:**
+
+```bash
+opencode run --model openai/gpt-4o --format json "Explain this function"
+```
+
+## `opencode auth`
+
+Manage provider credentials.
+
+### `opencode auth login`
+
+Authenticate with an LLM provider interactively.
+
+```bash
+opencode auth login [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--provider` | `-p` | Skip provider selection prompt |
+| `--key` | `-k` | Pass API key directly (non-interactive) |
+
+### `opencode auth list`
+
+List all configured providers and their status.
+
+```bash
+opencode auth list
+```
+
+### `opencode auth logout`
+
+Remove credentials for a provider.
+
+```bash
+opencode auth logout [provider]
+```
+
+<Accordion title="opencode serve">
+## `opencode serve`
+
+Start a headless API server. Other OpenCode instances can connect via `--attach`.
+
+```bash
+opencode serve [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--port` | | Port to listen on (default: 9800) |
+| `--host` | | Host to bind to (default: 127.0.0.1) |
+| `--model` | `-m` | Default model for connected clients |
+
+**Example:**
+
+```bash
+opencode serve --port 9800
+```
+</Accordion>
+
+<Accordion title="opencode web">
+## `opencode web`
+
+Start the server with a browser-based web UI.
+
+```bash
+opencode web [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--port` | | Port to listen on (default: 9800) |
+| `--host` | | Host to bind to (default: 127.0.0.1) |
+| `--open` | | Open browser automatically |
+
+**Example:**
+
+```bash
+opencode web --open
+```
+</Accordion>
+
+<Accordion title="opencode pr">
+## `opencode pr`
+
+Fetch and checkout a GitHub pull request locally.
+
+```bash
+opencode pr <number> [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--remote` | `-r` | Git remote name (default: origin) |
+| `--no-checkout` | | Fetch without switching branches |
+
+**Example:**
+
+```bash
+opencode pr 42
+```
+</Accordion>
+
+<Accordion title="opencode agent create">
+## `opencode agent create`
+
+Create a custom agent definition.
+
+```bash
+opencode agent create [name] [flags]
+```
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--template` | `-t` | Start from a template (default, code-review, testing) |
+| `--global` | `-g` | Create as a global agent (not project-specific) |
+
+**Example:**
+
+```bash
+opencode agent create code-reviewer --template code-review
+```
+</Accordion>
+
+## Global Flags
+
+These flags work with any command:
+
+| Flag | Short | Description |
+|------|-------|-------------|
+| `--help` | `-h` | Show help for a command |
+| `--version` | | Print the OpenCode version |
+| `--verbose` | `-v` | Enable debug logging |
+| `--config` | `-c` | Path to configuration file |
+| `--dir` | `-d` | Set working directory |
+| `--no-color` | | Disable colored output |
+
+## Environment Variables
+
+| Variable | Description |
+|----------|-------------|
+| `OPENCODE_MODEL` | Default model (overrides config file) |
+| `OPENCODE_PROVIDER` | Default provider |
+| `OPENCODE_CONFIG` | Path to config file |
+| `OPENCODE_HOME` | OpenCode data directory (default: `~/.opencode`) |
+| `OPENCODE_LOG_LEVEL` | Log level: `debug`, `info`, `warn`, `error` |
+| `OPENCODE_NO_TELEMETRY` | Set to `1` to disable anonymous telemetry |
+| `OPENAI_API_KEY` | OpenAI API key (alternative to `opencode auth login`) |
+| `ANTHROPIC_API_KEY` | Anthropic API key |
+| `GOOGLE_API_KEY` | Google AI API key |

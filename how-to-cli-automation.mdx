@@ -1,0 +1,100 @@
+---
+title: "Automate Coding Tasks with OpenCode's Non-Interactive Mode"
+sidebarTitle: "CLI Automation"
+description: "Run OpenCode prompts in scripts, capture output, continue sessions, and integrate with CI pipelines."
+---
+
+Use OpenCode's non-interactive mode to run prompts from scripts, CI pipelines, and automation workflows without launching the TUI.
+
+## Run a single prompt
+
+Execute a prompt and print the response to stdout:
+
+```bash
+opencode run "Explain what this project does"
+```
+
+Specify a model:
+
+```bash
+opencode run --model anthropic/claude-sonnet-4-20250514 "Refactor this function to reduce complexity"
+```
+
+## Capture output in scripts
+
+Assign OpenCode's response to a variable:
+
+```bash
+SUMMARY=$(opencode run "Summarize the changes in the last 3 commits")
+echo "$SUMMARY"
+```
+
+Pipe output to other tools:
+
+```bash
+opencode run "List all TODO comments in this project" | grep -c "TODO"
+```
+
+## Continue a session
+
+Resume a previous conversation with `--continue` to retain context:
+
+```bash
+opencode run "Add a /health endpoint to the API"
+opencode run --continue "Now add tests for the health endpoint"
+```
+
+Target a specific session by ID:
+
+```bash
+opencode run --session abc123 "What was the last change we made?"
+```
+
+## Attach to a running server
+
+Avoid cold-starting MCP servers on every call by running a persistent server:
+
+```bash
+# Terminal 1: start the server
+opencode serve
+
+# Terminal 2: send prompts to the running server
+opencode run --attach "Generate a migration for the users table"
+```
+
+<Tip>
+For repeated runs, use `opencode serve` + `--attach` to avoid cold-starting MCP servers on every call. This significantly reduces latency for batch operations.
+</Tip>
+
+## Get JSON output
+
+Return structured JSON for programmatic consumption:
+
+```bash
+opencode run --format json "List all exported functions in src/index.ts"
+```
+
+Example output:
+
+```json
+{
+  "response": "The exported functions are...",
+  "model": "anthropic/claude-sonnet-4-20250514",
+  "tokens": { "input": 1250, "output": 340 },
+  "session_id": "abc123"
+}
+```
+
+## Use in CI pipelines
+
+Example GitHub Actions step:
+
+```yaml
+- name: Generate changelog
+  run: |
+    opencode run --model openai/gpt-4o --format json \
+      "Generate a changelog entry for the changes in this PR" \
+      > changelog.json
+```
+
+For full command syntax and flags, see the [CLI Reference](/cli-reference).

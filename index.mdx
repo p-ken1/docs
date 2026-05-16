@@ -1,133 +1,155 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
-icon: 'star'
+title: "Welcome to the OpenCode Documentation"
+sidebarTitle: "Introduction"
+mode: "custom"
 ---
 
-## Setting up
-
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
+<div className="relative w-full flex items-center h-[24rem] sm:h-[28rem] md:h-[45rem] lg:h-[36rem] overflow-hidden">
+<div id="background-div" className="absolute inset-0 h-full bg-[#0f0a1f] bg-cover bg-center" />
+<div
+  id="background-grid"
+  className="absolute inset-0 h-full bg-cover bg-center bg-no-repeat opacity-30"
+  style={{
+    backgroundImage: 'url("/images/hero-grid.svg")'
+  }}
 >
-  Follow our three step quickstart guide.
+</div>
+
+<div className="relative h-full z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-12 flex flex-col lg:flex-row items-center lg:items-center justify-between gap-8 lg:gap-12">
+  {/* Left side - Text content */}
+  <div className="lg:flex-1 w-full lg:max-w-[50%] max-w-full text-left py-12 lg:py-0">
+    <div
+      className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-5 md:mb-6 tracking-tight"
+    >
+      Documentation
+    </div>
+
+    <p className="text-base sm:text-lg md:text-xl text-white/90 font-medium mb-8 sm:mb-10 max-w-xl leading-relaxed">
+      Use our guides and references to install, configure, and build with OpenCode — the open-source AI coding agent for your terminal.
+    </p>
+
+    <div className="flex items-center gap-4">
+      <a
+        href="/getting-started"
+        className="inline-flex items-center text-sm sm:text-base font-semibold px-6 sm:px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-all duration-200 shadow-lg hover:shadow-indigo-500/25"
+      >
+        Get Started
+        <svg
+          className="ml-2.5 w-4 h-4 sm:w-5 sm:h-5 transition-transform group-hover:translate-x-1"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={2.5}
+            d="M9 5l7 7-7 7"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  {/* Right side - TUI Screenshot */}
+  <div className="flex-1 lg:max-w-[50%] w-full hidden md:flex items-center justify-center lg:justify-end relative mt-8 lg:mt-0">
+    <div className="relative w-full max-w-lg">
+      <div className="relative z-20 transform hover:scale-[1.02] transition-transform duration-500">
+        <img
+          src="/images/opencode-tui.png"
+          alt="OpenCode TUI interface"
+          className="w-full h-auto rounded-xl shadow-2xl border border-white/10"
+          noZoom
+        />
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div className="max-w-7xl mx-auto sm:mt-24 mt-12 px-4 sm:px-6 md:px-8 lg:px-12">
+
+<h2 className="text-4xl font-bold dark:text-white text-black tracking-tight">Explore the docs</h2>
+
+<div className="flex items-center gap-3 mt-12 mb-6">
+  <div className="p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
+    <svg className="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+  </div>
+  <div>
+    <h3 className="text-2xl font-bold text-indigo-600">Getting Started</h3>
+    <p className="text-lg text-gray-600 dark:text-gray-400 font-medium mt-1">Install OpenCode and run your first AI-assisted coding session</p>
+  </div>
+</div>
+
+<Columns cols={2}>
+<Card title="Installation & Setup" icon="rocket" cta="Get started" href="/getting-started">
+Install OpenCode via npm, Homebrew, or Docker. Authenticate a provider and launch the TUI in under 5 minutes.
 </Card>
 
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
-  </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
-  </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
-  </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
-  </Card>
-</Columns>
-
-## Create beautiful pages
-
-Everything you need to create world-class documentation.
-
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
-
-## Make your content agent ready
-
-Make your docs work for humans and AI agents alike.
-
-<Columns cols={2}>
-  <Card
-    title="Prompt component"
-    icon="robot"
-    href="/agent-ready/prompt"
-  >
-    Embed shareable AI prompts readers can copy or open in Cursor.
-  </Card>
-  <Card
-    title="Visibility"
-    icon="eye"
-    href="/agent-ready/visibility"
-  >
-    Show different content to humans and agents reading your docs.
-  </Card>
-  <Card
-    title="Contextual menu"
-    icon="bolt"
-    href="/agent-ready/contextual"
-  >
-    Give readers one-click access to Claude, ChatGPT, Cursor, and more.
-  </Card>
-  <Card
-    title="AI coding tools"
-    icon="wand-magic-sparkles"
-    href="/ai-tools/claude-code"
-  >
-    Set up Claude Code, Cursor, or Windsurf with Mintlify's skill.
-  </Card>
-</Columns>
-
-## Need inspiration?
-
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
+<Card title="Build a REST API" icon="graduation-cap" cta="Follow tutorial" href="/tutorial">
+Learn to use OpenCode as a pair programmer by scaffolding, reviewing, and iterating on a TypeScript Express API.
 </Card>
+</Columns>
+
+<div className="flex items-center gap-3 mt-16 mb-6">
+  <div className="p-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg">
+    <svg className="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+  </div>
+  <div>
+    <h3 className="text-2xl font-bold text-emerald-600">Guides</h3>
+    <p className="text-lg text-gray-600 dark:text-gray-400 font-medium mt-1">Task-oriented guides for common workflows</p>
+  </div>
+</div>
+
+<Columns cols={2}>
+<Card title="CLI Automation" icon="terminal" cta="Read guide" href="/how-to-cli-automation">
+Run prompts non-interactively in scripts, CI pipelines, and automation workflows.
+</Card>
+
+<Card title="CLI Reference" icon="code" cta="View reference" href="/cli-reference">
+Complete reference for all commands, flags, and environment variables.
+</Card>
+</Columns>
+
+<div className="flex items-center gap-3 mt-16 mb-6">
+  <div className="p-2 bg-amber-50 dark:bg-amber-900/20 rounded-lg">
+    <svg className="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" /></svg>
+  </div>
+  <div>
+    <h3 className="text-2xl font-bold text-amber-600">Support</h3>
+    <p className="text-lg text-gray-600 dark:text-gray-400 font-medium mt-1">Fix common issues and get help</p>
+  </div>
+</div>
+
+<Columns cols={2}>
+<Card title="Troubleshooting" icon="wrench" cta="Find solutions" href="/troubleshooting">
+Solutions for authentication errors, terminal rendering issues, rate limits, and more.
+</Card>
+
+<Card title="Community" icon="comments" cta="Join Discord" href="https://opencode.ai/discord">
+Get help from the OpenCode community and core team.
+</Card>
+</Columns>
+
+</div>
+
+<div className="max-w-7xl mx-auto mt-16 px-4 sm:px-6 md:px-8 lg:px-12 mb-16">
+
+<h2 className="text-3xl font-bold dark:text-white text-black tracking-tight mb-8">Why OpenCode?</h2>
+
+<Columns cols={4}>
+<Card title="Open Source">
+Fully transparent, community-driven, no vendor lock-in. MIT licensed.
+</Card>
+<Card title="Multi-Provider">
+Switch between 75+ LLM providers with a single config change.
+</Card>
+<Card title="Extensible">
+Custom tools, MCP servers, and project-specific agents via AGENTS.md.
+</Card>
+<Card title="Fast">
+Compiled Go binary with instant startup and zero runtime dependencies.
+</Card>
+</Columns>
+
+</div>

@@ -1,0 +1,152 @@
+---
+title: "Troubleshooting"
+sidebarTitle: "Troubleshooting"
+description: "Solutions for common OpenCode issues — authentication, installation, permissions, and terminal compatibility."
+---
+
+Common issues and their fixes. Expand any section for the cause and solution.
+
+<AccordionGroup>
+  <Accordion title="No providers configured">
+    **Cause:** You haven't authenticated with any LLM provider yet.
+
+    **Fix:** Run the authentication command and follow the prompts:
+
+    ```bash
+    opencode auth login
+    ```
+
+    Verify the provider is configured:
+
+    ```bash
+    opencode auth list
+    ```
+
+    You can also set API keys via environment variables instead:
+
+    ```bash
+    export ANTHROPIC_API_KEY=sk-ant-...
+    ```
+  </Accordion>
+
+  <Accordion title="opencode command not found">
+    **Cause:** The OpenCode binary isn't in your shell's PATH. This typically happens after installation if you haven't restarted your terminal.
+
+    **Fix:** Restart your terminal session, or add the install location to PATH manually:
+
+    ```bash
+    # For the install script (default location)
+    export PATH="$HOME/.local/bin:$PATH"
+
+    # For npm global install
+    export PATH="$(npm config get prefix)/bin:$PATH"
+    ```
+
+    Add the appropriate line to your `~/.zshrc` or `~/.bashrc` to make it permanent.
+  </Accordion>
+
+  <Accordion title="Rate limit exceeded">
+    **Cause:** You've hit the API rate limit for your LLM provider. This depends on your provider plan and usage tier.
+
+    **Fix:**
+
+    1. Check your provider's dashboard for current usage and limits
+    2. Wait for the rate limit window to reset (usually 1 minute)
+    3. Switch to a different model temporarily:
+
+    ```bash
+    opencode --model openai/gpt-4o-mini
+    ```
+
+    For heavy usage, consider upgrading your provider plan or distributing requests across multiple providers.
+  </Accordion>
+
+  <Accordion title="MCP server failed to start">
+    **Cause:** Invalid configuration in your `opencode.json` file, or the MCP server is unreachable.
+
+    **Fix:** Validate your configuration:
+
+    ```bash
+    cat opencode.json | python3 -m json.tool
+    ```
+
+    Check that:
+    - The JSON is valid (no trailing commas, correct brackets)
+    - Server URLs are reachable from your machine
+    - Required environment variables for the MCP server are set
+
+    Example valid MCP config in `opencode.json`:
+
+    ```json
+    {
+      "mcp": {
+        "servers": {
+          "my-server": {
+            "command": "npx",
+            "args": ["-y", "@my-org/mcp-server"]
+          }
+        }
+      }
+    }
+    ```
+  </Accordion>
+
+  <Accordion title="Permission denied when editing files">
+    **Cause:** OpenCode's permissions configuration is blocking file writes. By default, OpenCode may restrict edits to certain directories.
+
+    **Fix:** Check the permissions section in your `opencode.json`:
+
+    ```json
+    {
+      "permissions": {
+        "allow": ["read", "write", "execute"],
+        "paths": {
+          "allow": ["./src/**", "./tests/**"],
+          "deny": ["./node_modules/**"]
+        }
+      }
+    }
+    ```
+
+    Ensure the target directory is included in the `allow` paths and not matched by a `deny` pattern.
+  </Accordion>
+
+  <Accordion title="TUI looks broken / garbled text">
+    **Cause:** Your terminal emulator doesn't fully support the rendering features OpenCode uses (such as 24-bit color or certain Unicode characters).
+
+    **Fix:** Switch to a modern terminal emulator with full TUI support:
+
+    - **WezTerm** — recommended, cross-platform
+    - **Alacritty** — GPU-accelerated, minimal
+    - **Ghostty** — fast, native
+    - **Kitty** — feature-rich, GPU-based
+
+    If switching terminals isn't an option, try disabling color:
+
+    ```bash
+    opencode --no-color
+    ```
+  </Accordion>
+
+  <Accordion title="Session context lost">
+    **Cause:** You started a new session instead of continuing an existing one. Each `opencode` or `opencode run` invocation starts a fresh session by default.
+
+    **Fix:** Use the `--continue` flag to resume the most recent session:
+
+    ```bash
+    opencode run --continue "Continue where we left off"
+    ```
+
+    Or specify a session ID directly:
+
+    ```bash
+    opencode run --session abc123 "What did we do last?"
+    ```
+
+    To find your session IDs, check `~/.opencode/sessions/`.
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+If your issue isn't listed here, check the [OpenCode GitHub Issues](https://github.com/anomalyco/opencode/issues) or join the [Discord community](https://opencode.ai/discord).
+</Note>
